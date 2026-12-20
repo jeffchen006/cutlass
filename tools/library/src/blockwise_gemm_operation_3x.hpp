@@ -282,7 +282,8 @@ protected:
         arguments->ldb, arguments->batch_stride_B);
     operator_args.epilogue.dC = cute::make_int_tuple_from<typename Operator::GemmKernel::StrideC>(
         arguments->ldc, arguments->batch_stride_C);
-    operator_args.epilogue.dD = operator_args.epilogue.dC;
+    operator_args.epilogue.dD = cute::make_int_tuple_from<typename Operator::GemmKernel::StrideD>(
+        arguments->ldd, arguments->batch_stride_D);
 
     operator_args.mainloop.layout_SFA = Operator::CollectiveMainloop::ScaleConfig::tile_atom_to_shape_SFA(operator_args.problem_shape);
     operator_args.mainloop.layout_SFB = Operator::CollectiveMainloop::ScaleConfig::tile_atom_to_shape_SFB(operator_args.problem_shape);

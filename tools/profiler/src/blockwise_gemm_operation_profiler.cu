@@ -1283,6 +1283,7 @@ bool BlockwiseGemmOperationProfiler::profile(
         gemm_workspace_.arguments.lda = leading_dim[0];
         gemm_workspace_.arguments.ldb = leading_dim[1];
         gemm_workspace_.arguments.ldc = leading_dim[2];
+        gemm_workspace_.arguments.ldd = leading_dim[2];
 
         gemm_workspace_.arguments.swizzle_size = swizzle_size;
         gemm_workspace_.arguments.raster_order = raster_order;

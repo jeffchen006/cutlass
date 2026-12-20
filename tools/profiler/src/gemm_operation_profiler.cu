@@ -672,6 +672,7 @@ void GemmOperationProfiler::update_workspace_(
   gemm_workspace.arguments.lda = leading_dim[0];
   gemm_workspace.arguments.ldb = leading_dim[1];
   gemm_workspace.arguments.ldc = leading_dim[2];
+  gemm_workspace.arguments.ldd = leading_dim[2];
 
   gemm_workspace.arguments.swizzle_size = swizzle_size;
   gemm_workspace.arguments.raster_order = raster_order;
