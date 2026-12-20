@@ -681,6 +681,12 @@ Status Handle::gemm_universal(
     batch_stride_D
   };
 
+  Status status = operation->can_implement(&configuration, &arguments);
+
+  if (status != cutlass::Status::kSuccess) {
+    return status;
+  }
+
   // Query device workspace size
   uint64_t device_workspace_size_needed = operation->get_device_workspace_size(&configuration, &arguments);
 
@@ -689,7 +695,7 @@ Status Handle::gemm_universal(
   }
 
   // Initialize host and device workspaces
-  Status status = operation->initialize(
+  status = operation->initialize(
     &configuration,
     host_workspace,
     workspace_,

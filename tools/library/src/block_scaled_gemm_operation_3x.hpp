@@ -418,6 +418,11 @@ public:
     BlockScaledGemmArguments const *arguments =
       static_cast<BlockScaledGemmArguments const *>(arguments_ptr);
 
+    // batch_count is a batch size only for kBatched, and the split-K slices of the other modes are not supported
+    if (configuration->mode != GemmUniversalMode::kBatched && arguments->batch_count > 1) {
+      return Status::kErrorInvalidProblem;
+    }
+
     OperatorArguments args;
     auto status = update_arguments_(args, arguments);
     if (status != Status::kSuccess) {
@@ -643,6 +648,11 @@ public:
       static_cast<GemmUniversalConfiguration const *>(configuration_ptr);
     BlockScaledGemmArguments const *arguments =
       static_cast<BlockScaledGemmArguments const *>(arguments_ptr);
+
+    // batch_count is a batch size only for kBatched, and the split-K slices of the other modes are not supported
+    if (configuration->mode != GemmUniversalMode::kBatched && arguments->batch_count > 1) {
+      return Status::kErrorInvalidProblem;
+    }
 
     OperatorArguments args;
     auto problem_shape_MNKL = cute::make_shape(

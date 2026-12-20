@@ -337,6 +337,11 @@ public:
     BlockwiseGemmArguments const *arguments =
       static_cast<BlockwiseGemmArguments const *>(arguments_ptr);
 
+    // batch_count is a batch size only for kBatched, and the split-K slices of the other modes are not supported
+    if (configuration->mode != GemmUniversalMode::kBatched && arguments->batch_count > 1) {
+      return Status::kErrorInvalidProblem;
+    }
+
     if (arguments->sf_m_vec_size != description_.SFMVecSize && arguments->sf_m_vec_size != 0) {
       return Status::kErrorInvalidProblem;
     }

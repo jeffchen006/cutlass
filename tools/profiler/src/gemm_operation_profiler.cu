@@ -545,12 +545,7 @@ Status GemmOperationProfiler::initialize_configuration(
     gemm_workspace_[i].arguments.problem_size.m() = int(problem_.m);
     gemm_workspace_[i].arguments.problem_size.n() = int(problem_.n);
     gemm_workspace_[i].arguments.problem_size.k() = int(problem_.k);
-    if (problem_.mode == library::GemmUniversalMode::kBatched) {
-      gemm_workspace_[i].arguments.batch_count = problem_.batch_count;
-    }
-    else {
-      gemm_workspace_[i].arguments.batch_count = problem_.split_k_slices;
-    }
+    gemm_workspace_[i].arguments.batch_count = problem_.batch_count;
 
     gemm_workspace_[i].arguments.A = nullptr;
     gemm_workspace_[i].arguments.B = nullptr;

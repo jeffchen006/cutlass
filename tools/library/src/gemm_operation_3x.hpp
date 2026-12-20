@@ -632,6 +632,12 @@ public:
       [[maybe_unused]] void const *configuration_ptr, void const *arguments_ptr) const override {
     GemmUniversalArguments const *arguments =
       static_cast<GemmUniversalArguments const *>(arguments_ptr);
+
+    // batch_count is a batch size only for kBatched, and the split-K slices of the other modes are not supported
+    if (static_cast<GemmUniversalConfiguration const *>(configuration_ptr)->mode != GemmUniversalMode::kBatched && arguments->batch_count > 1) {
+      return Status::kErrorInvalidProblem;
+    }
+
     OperatorArguments args;
 
     auto status = update_arguments_(args, arguments);
